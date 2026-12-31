@@ -1,0 +1,36 @@
+name: Publish model asset
+
+# Fetches the Persian captions fine-tune from Hugging Face inside GitHub's
+# network and attaches it to this fork's model-mirror release, so phones
+# that cannot reach Hugging Face (it is blocked in Iran) can download it
+# from GitHub instead. The phone build itself asks for:
+#   https://github.com/rasool1741/Concat-build/releases/download/models-v1/ggml-persian-v3-turbo-q5_0.bin
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Fetch the Persian model from Hugging Face
+        run: |
+          set -euo pipefail
+          curl -fL --retry 5 --retry-all-errors --retry-delay 3 \
+            -o ggml-persian-v3-turbo-q5_0.bin \
+            'https://huggingface.co/hasanghaffari93/whisper-large-v3-turbo-persian-ggml-q5_0/resolve/d1ee8515dc87215becad31f80c21a1cca6430906/ggml-persian-v3-turbo-q5_0.bin'
+          echo 'd832fe5cd81c756bc1962765cff4a33cacde00a7701809837875245870b6d5a8  ggml-persian-v3-turbo-q5_0.bin' | sha256sum -c -
+          ls -l ggml-persian-v3-turbo-q5_0.bin
+      - name: Upload to the model mirror release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release view models-v1 >/dev/null 2>&1 || \
+            gh release create models-v1 --title 'Model mirror (fork)' \
+              --notes 'Model files for the fork Android build. Persian fine-tune: givia/whisper-large-v3-turbo-persian (CC-BY-4.0), q5_0 quantisation by hasanghaffari93.'
+          gh release upload models-v1 ggml-persian-v3-turbo-q5_0.bin --clobber
+          gh release view models-v1 --json assets --jq '.assets[] | "\(.name) \(.size) \(.state)"'
