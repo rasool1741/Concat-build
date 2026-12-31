@@ -1,0 +1,26 @@
+[package]
+name = "concat-voxa"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+description = "VoxaLocal's TinyASR engine, in-process: Persian and English captions on this computer."
+
+[dependencies]
+concat-media.workspace = true
+# For `JobStage` and the `Segment` the sheet already knows how to place.
+concat-speech.workspace = true
+# Unpacks the `.gz` model files VoxaLocal ships.
+flate2 = "1"
+# VoxaLocal's vendored recognizer (GPL-3.0-or-later; no dependencies, no native build).
+tinyasr = { path = "../tinyasr" }
+
+[features]
+# Embeds the `en-fa` recognizer and Silero VAD from `models/` in the binary
+# and unpacks them into the first model folder on first use (Android builds
+# turn this on so the phone needs no separately installed VoxaLocal).
+bundled-models = []
+
+[lints]
+workspace = true
