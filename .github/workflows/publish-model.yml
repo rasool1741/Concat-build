@@ -27,6 +27,7 @@ jobs:
       - name: Upload to the model mirror release
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
           gh release view models-v1 >/dev/null 2>&1 || \
