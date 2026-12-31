@@ -32,8 +32,10 @@ use concat_core::Halt;
 
 use crate::net::Cause;
 
-/// The repository the mirror lives on.
-pub const REPO: &str = "jub0t/Concat";
+/// The repository the mirror lives on. This fork's own release carries the
+/// Persian fine-tune; a model it does not carry is still fetched from its
+/// pinned upstream below after the mirror answers 404.
+pub const REPO: &str = "rasool1741/Concat-build";
 
 /// The release every model is mirrored on.
 ///

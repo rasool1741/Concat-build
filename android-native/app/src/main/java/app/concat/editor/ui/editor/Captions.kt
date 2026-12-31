@@ -288,8 +288,9 @@ fun CaptionsSheet(captions: CaptionsViewModel, editor: EditorViewModel, preferCl
                     val englishOnly = models.info.transcribers.firstOrNull { it.id == ui.model }?.englishOnly == true
                     if (ui.model == PERSIAN_CAPTION_MODEL) {
                         // A fine-tune for Persian alone: the engine always gives it Persian.
+                        val persianOnly = "fa" to R.string.phoneCaptions_persian
                         SectionLabel(stringResource(R.string.common_language))
-                        ChoiceChips(listOf("fa" to R.string.phoneCaptions_persian), "fa", { stringResource(it.second) }) { }
+                        ChoiceChips(listOf(persianOnly), persianOnly, { stringResource(it.second) }) { }
                     } else if (!englishOnly) {
                         SectionLabel(stringResource(R.string.common_language))
                         ChoiceChips(CAPTION_LANGUAGES, CAPTION_LANGUAGES.first { it.first == ui.language }, { stringResource(it.second) }) {
