@@ -21,7 +21,8 @@ concat-doc.workspace = true
 concat-export.workspace = true
 concat-media.workspace = true
 concat-render.workspace = true
-concat-speech.workspace = true
+# With TinyASR: the built-in, light Persian and English captions model.
+concat-speech = { workspace = true, features = ["tinyasr"] }
 uniffi = "=0.32.2"
 thiserror.workspace = true
 log = "0.4"

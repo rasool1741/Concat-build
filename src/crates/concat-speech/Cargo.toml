@@ -53,6 +53,14 @@ whisper-rs = { version = "0.16", features = ["raw-api"] }
 # Voice isolation's STFT: pure Rust, MIT or Apache-2.0.
 realfft = { version = "3.5", optional = true }
 
+# TinyASR: the small Persian and English Zipformer2 recognizer, carried in
+# the build with its bundled `en-fa` model (GPL-3.0-or-later). No native
+# build and no dependencies of its own. Behind `tinyasr`, which the phone
+# app turns on: the model is ~32 MB gzipped and belongs in the app.
+tinyasr = { path = "../tinyasr", optional = true }
+# Unpacks the gzipped TinyASR model embedded in the binary.
+flate2 = { version = "1", optional = true }
+
 
 [target.'cfg(target_os = "macos")'.dependencies]
 whisper-rs = { version = "0.16", features = ["metal"] }
@@ -83,6 +91,9 @@ pocket = ["dep:concat-infer", "dep:concat-vision", "dep:tokenizers"]
 isolate = ["dep:concat-vision", "dep:realfft"]
 # Beats: Beat This! small, carried in the app, on the CPU. See beats.rs.
 beats = ["dep:concat-vision", "dep:realfft"]
+# TinyASR: the small built-in Persian and English recognizer, with its
+# model carried in the binary; see tinyasr_engine.rs.
+tinyasr = ["dep:tinyasr", "dep:flate2"]
 
 [lints]
 workspace = true

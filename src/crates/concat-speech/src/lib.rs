@@ -10,8 +10,10 @@
 //! - [`tts`] - Chatterbox on the desktop, and the phone's own voice on
 //!   Android, turn typed narration into a WAV in the project folder.
 //!
-//! Both download their models on demand into the app's data directory and
-//! never bundle them. Both are one-at-a-time: a [`concat_host::SingleFlight`]
+//! Both download their models on demand into the app's data directory,
+//! except the light TinyASR recognizer (`tinyasr` feature), which carries
+//! its small Persian and English model in the app and needs no download.
+//! Both are one-at-a-time: a [`concat_host::SingleFlight`]
 //! refuses a second concurrent run rather than letting two share a cancel
 //! flag.
 //!
@@ -33,6 +35,8 @@ pub mod parakeet;
 #[cfg(feature = "pocket")]
 pub mod pocket;
 pub mod transcribe;
+#[cfg(feature = "tinyasr")]
+pub mod tinyasr_engine;
 pub mod tts;
 #[cfg(feature = "isolate")]
 pub mod vocals;

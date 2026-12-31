@@ -93,6 +93,9 @@ val CAPTION_LANGUAGES: List<Pair<String?, Int>> = listOf(
 /** The engine's Persian fine-tune: it hears Persian alone, so the language is fixed to it. */
 const val PERSIAN_CAPTION_MODEL: String = "persian-v3-turbo-q5_0"
 
+/** The small model carried in the app: it hears Persian and English, so only those are offered. */
+const val TINYASR_CAPTION_MODEL: String = "tinyasr-en-fa"
+
 enum class CaptionsStep { Setup, Hearing, Review }
 
 /** The built-in caption styles' names here, by the key the engine gives; a hub-made style brings its own. */
@@ -176,7 +179,12 @@ class CaptionsViewModel(application: Application, private val path: String) : An
     private fun t(@StringRes id: Int): String = getApplication<Application>().getString(id)
 
     fun chooseClip(id: String) = _ui.update { if (it.step == CaptionsStep.Setup) it.copy(clipId = id) else it }
-    fun chooseModel(id: String) = _ui.update { it.copy(model = id) }
+    fun chooseModel(id: String) = _ui.update { ui ->
+        // TinyASR hears only Persian and English: a language it does not
+        // know falls back to "find it by ear" (which picks between the two).
+        val language = if (id == TINYASR_CAPTION_MODEL && ui.language != "fa" && ui.language != "en") null else ui.language
+        ui.copy(model = id, language = language)
+    }
     fun chooseLanguage(code: String?) = _ui.update { it.copy(language = code) }
     fun chooseLayout(value: String) = _ui.update { it.copy(layout = value) }
     fun chooseStyle(value: String) = _ui.update { it.copy(style = value) }
@@ -291,6 +299,17 @@ fun CaptionsSheet(captions: CaptionsViewModel, editor: EditorViewModel, preferCl
                         val persianOnly = "fa" to R.string.phoneCaptions_persian
                         SectionLabel(stringResource(R.string.common_language))
                         ChoiceChips(listOf(persianOnly), persianOnly, { stringResource(it.second) }) { }
+                    } else if (ui.model == TINYASR_CAPTION_MODEL) {
+                        // The built-in light model hears Persian and English, or picks between them.
+                        val tinyLanguages: List<Pair<String?, Int>> = listOf(
+                            null to R.string.common_auto,
+                            "fa" to R.string.phoneCaptions_persian,
+                            "en" to R.string.phoneCaptions_english,
+                        )
+                        SectionLabel(stringResource(R.string.common_language))
+                        ChoiceChips(tinyLanguages, tinyLanguages.firstOrNull { it.first == ui.language } ?: tinyLanguages.first(), { stringResource(it.second) }) {
+                            captions.chooseLanguage(it.first)
+                        }
                     } else if (!englishOnly) {
                         SectionLabel(stringResource(R.string.common_language))
                         ChoiceChips(CAPTION_LANGUAGES, CAPTION_LANGUAGES.first { it.first == ui.language }, { stringResource(it.second) }) {

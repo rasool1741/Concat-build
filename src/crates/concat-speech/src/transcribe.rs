@@ -1040,20 +1040,30 @@ impl Transcriber {
     /// Per-model state, for the settings panel.
     pub fn status(dirs: &AppDirs) -> Result<TranscriberStatus, String> {
         let dir = models_dir(dirs)?;
+        let mut models = Vec::new();
+        #[cfg(feature = "tinyasr")]
+        models.push(ModelStatus {
+            id: crate::tinyasr_engine::ID.to_owned(),
+            label: crate::tinyasr_engine::LABEL.to_owned(),
+            blurb: crate::tinyasr_engine::BLURB.to_owned(),
+            english_only: false,
+            size_bytes: 0,
+            downloaded: true,
+        });
+        models.extend(KNOWN_MODELS.iter().map(|model| ModelStatus {
+            id: model.id.to_owned(),
+            label: model.label.to_owned(),
+            blurb: model.blurb.to_owned(),
+            english_only: model.english_only,
+            size_bytes: model.approx_bytes,
+            downloaded: dir.join(format!("ggml-{}.bin", model.id)).is_file(),
+        }));
+        if let Some(fast) = fast_model_status(dirs) {
+            models.push(fast);
+        }
         Ok(TranscriberStatus {
             models_dir: dir.to_string_lossy().into_owned(),
-            models: KNOWN_MODELS
-                .iter()
-                .map(|model| ModelStatus {
-                    id: model.id.to_owned(),
-                    label: model.label.to_owned(),
-                    blurb: model.blurb.to_owned(),
-                    english_only: model.english_only,
-                    size_bytes: model.approx_bytes,
-                    downloaded: dir.join(format!("ggml-{}.bin", model.id)).is_file(),
-                })
-                .chain(fast_model_status(dirs))
-                .collect(),
+            models,
         })
     }
 
@@ -1070,6 +1080,11 @@ impl Transcriber {
         mut progress: impl FnMut(DownloadProgress),
     ) -> Result<(), Halt> {
         let job = self.downloads.begin("model download")?;
+        #[cfg(feature = "tinyasr")]
+        if id == crate::tinyasr_engine::ID {
+            // Carried in the app: there is nothing to fetch.
+            return Ok(());
+        }
         #[cfg(feature = "parakeet")]
         if id == crate::parakeet::ID {
             return crate::parakeet::download(dirs, job.cancel_flag(), &mut progress);
@@ -1125,6 +1140,10 @@ impl Transcriber {
 
     /// Removes a downloaded model file, unless a transcription is using it.
     pub fn delete_model(&self, dirs: &AppDirs, id: &str) -> Result<(), String> {
+        #[cfg(feature = "tinyasr")]
+        if id == crate::tinyasr_engine::ID {
+            return Err("TinyASR is built into the app and cannot be removed".into());
+        }
         #[cfg(feature = "parakeet")]
         if id == crate::parakeet::ID {
             if self.gate.is_busy() {
@@ -1176,6 +1195,11 @@ impl Transcriber {
     ) -> Result<Vec<Segment>, Halt> {
         let job = self.gate.begin("transcription")?;
         let cancel = job.cancel_handle();
+
+        #[cfg(feature = "tinyasr")]
+        if request.model_id == crate::tinyasr_engine::ID {
+            return crate::tinyasr_engine::run(request, &cancel, &mut progress);
+        }
 
         // The fast model chosen hears its own languages and hands the rest
         // to whisper; see `fast_hears`.
@@ -1638,6 +1662,11 @@ fn fast_hears(dirs: &AppDirs, fast_chosen: bool, language: Option<&str>) -> bool
 /// all - which a caption forgives and a cut does not.
 pub fn hearing(dirs: &AppDirs, model: &str, language: Option<&str>) -> (String, bool) {
     let language = language.filter(|code| !code.is_empty() && *code != "auto");
+    #[cfg(feature = "tinyasr")]
+    if model == crate::tinyasr_engine::ID {
+        // It times every word itself.
+        return (model.to_owned(), true);
+    }
     #[cfg(feature = "parakeet")]
     if fast_hears(dirs, is_fast(model), language) {
         return (crate::parakeet::ID.to_owned(), true);
@@ -2275,9 +2304,20 @@ mod tests {
         let status = Transcriber::status(&AppDirs::under(&scratch)).expect("status");
         assert_eq!(
             status.models.len(),
-            KNOWN_MODELS.len() + usize::from(cfg!(feature = "parakeet"))
+            KNOWN_MODELS.len()
+                + usize::from(cfg!(feature = "parakeet"))
+                + usize::from(cfg!(feature = "tinyasr"))
         );
-        assert!(status.models.iter().all(|model| !model.downloaded));
+        let downloaded: Vec<&str> = status
+            .models
+            .iter()
+            .filter(|model| model.downloaded)
+            .map(|model| model.id.as_str())
+            .collect();
+        #[cfg(feature = "tinyasr")]
+        assert_eq!(downloaded, [crate::tinyasr_engine::ID]);
+        #[cfg(not(feature = "tinyasr"))]
+        assert!(downloaded.is_empty());
         let _ = std::fs::remove_dir_all(&scratch);
     }
 
