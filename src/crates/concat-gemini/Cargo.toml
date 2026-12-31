@@ -12,9 +12,9 @@ serde = { version = "1", features = ["derive"] }
 serde_json.workspace = true
 thiserror.workspace = true
 # Audio rides in the request body as base64.
-base64 = "0.22"
+base64 = "0.23"
 # The same blocking HTTP client the host and the speech crate already use.
-ureq = "2"
+ureq = "3"
 
 [lints]
 workspace = true
