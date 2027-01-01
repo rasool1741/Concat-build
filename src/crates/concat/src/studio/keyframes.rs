@@ -2104,7 +2104,7 @@ impl Studio {
                 .map(|style| {
                     // A style that always shows its own script is painted
                     // once, not once per interface language.
-                    let shown = style.sample_language.as_deref().unwrap_or(language);
+                    let shown = style.sample_language.as_deref().unwrap_or(language.as_str());
                     painted
                         .entry(format!("{}|{shown}", style.id))
                         .or_insert_with(|| caption_style_card(self, style, shown))
