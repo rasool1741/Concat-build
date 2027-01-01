@@ -56,6 +56,9 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -107,6 +110,20 @@ private val CAPTION_STYLE_NAMES: Map<String, Int> = mapOf(
     "captionStyle.jomhuria" to R.string.captionStyle_jomhuria, "captionStyle.amiri" to R.string.captionStyle_amiri,
     "captionStyle.nastaliq" to R.string.captionStyle_nastaliq, "captionStyle.lalezar" to R.string.captionStyle_lalezar,
     "captionStyle.katibeh" to R.string.captionStyle_katibeh, "captionStyle.rakkas" to R.string.captionStyle_rakkas,
+)
+
+/**
+ * The Persian-font styles' own faces, so each card writes its name in the
+ * very font it previews instead of the plain UI face.
+ */
+private val PERSIAN_STYLE_FACES: Map<String, FontFamily> = mapOf(
+    "concat.vazir" to FontFamily(Font(R.font.vazir_regular), Font(R.font.vazir_bold, FontWeight.Bold)),
+    "concat.jomhuria" to FontFamily(Font(R.font.jomhuria)),
+    "concat.amiri" to FontFamily(Font(R.font.amiri_regular), Font(R.font.amiri_bold, FontWeight.Bold)),
+    "concat.nastaliq" to FontFamily(Font(R.font.noto_nastaliq)),
+    "concat.lalezar" to FontFamily(Font(R.font.lalezar)),
+    "concat.katibeh" to FontFamily(Font(R.font.katibeh)),
+    "concat.rakkas" to FontFamily(Font(R.font.rakkas)),
 )
 
 /** Words on screen: the style's own layout, or one of three laid over it, as `captions.place`'s `layout`. */
@@ -395,12 +412,27 @@ private fun CaptionStyleCards(styles: List<CaptionStyleCard>, picked: String, on
                 val frame = Modifier.width(128.dp).aspectRatio(16f / 9f).clip(RoundedCornerShape(10.dp))
                     .border(if (chosen) 2.dp else 1.dp, if (chosen) ConcatColors.accent else ConcatColors.line, RoundedCornerShape(10.dp))
                 CaptionCardPicture(style, playing = chosen, modifier = frame)
+                val label = style.nameKey?.let(CAPTION_STYLE_NAMES::get)?.let { stringResource(it) } ?: style.name
+                val face = PERSIAN_STYLE_FACES[style.id]
+                val display = style.id == "concat.lalezar" || style.id == "concat.katibeh" || style.id == "concat.rakkas"
+                val tall = style.id == "concat.nastaliq"
                 Text(
-                    style.nameKey?.let(CAPTION_STYLE_NAMES::get)?.let { stringResource(it) } ?: style.name,
+                    label,
                     color = if (chosen) ConcatColors.fg else ConcatColors.fgMuted,
-                    fontSize = 12.sp,
+                    fontFamily = face,
+                    fontSize = when {
+                        tall || display -> 15.sp
+                        face != null -> 13.sp
+                        else -> 12.sp
+                    },
+                    lineHeight = when {
+                        tall -> 26.sp
+                        display -> 21.sp
+                        face != null -> 19.sp
+                        else -> 16.sp
+                    },
                     maxLines = 1,
-                    modifier = Modifier.padding(top = 4.dp),
+                    modifier = Modifier.padding(top = if (tall) 0.dp else 2.dp),
                 )
             }
         }
