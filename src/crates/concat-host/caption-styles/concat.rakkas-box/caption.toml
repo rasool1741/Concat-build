@@ -1,0 +1,34 @@
+# Box style with رکاس: Rakkas, tuned to fit its letters.
+format = 1
+
+[caption]
+id = "concat.rakkas-box"
+sample_language = "fa"
+[caption.names]
+en = "Rakkas · Box"
+fa = "رکاس · جعبه"
+
+[caption.samples]
+fa = "یک کادر صدا را\nدنبال می‌کند"
+
+[layout]
+chars_per_line = 28
+lines = 1
+words_per_line = 4
+max_seconds = 3.0
+
+[look]
+size = 1.30
+font_family = "Rakkas"
+font_weight = 400
+color = "#ffffff"
+outline = "#000000"
+outline_width = 0.003
+line_height = 1.2
+
+[words.spoken]
+plate = "#8b5cf6"
+
+[motion]
+kind = "rise"
+seconds = 0.12

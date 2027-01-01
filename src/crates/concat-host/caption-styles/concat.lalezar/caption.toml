@@ -5,6 +5,7 @@ format = 1
 [caption]
 id = "concat.lalezar"
 name_key = "captionStyle.lalezar"
+sample_language = "fa"
 [caption.names]
 en = "Lalezar"
 fa = "لاله‌زار"

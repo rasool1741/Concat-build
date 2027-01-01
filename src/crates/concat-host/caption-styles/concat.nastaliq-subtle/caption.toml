@@ -1,0 +1,28 @@
+# Subtle style with نستعلیق: Noto Nastaliq Urdu, tuned to fit its letters.
+format = 1
+
+[caption]
+id = "concat.nastaliq-subtle"
+sample_language = "fa"
+[caption.names]
+en = "Nastaliq · Subtle"
+fa = "نستعلیق · ملایم"
+
+[caption.samples]
+fa = "آرام، ساده\nو خوانا"
+
+[layout]
+chars_per_line = 38
+lines = 2
+max_seconds = 6.0
+
+[look]
+font_family = "Noto Nastaliq Urdu"
+font_weight = 400
+size = 0.68
+color = "#ffffff"
+plate = "#00000099"
+line_height = 1.55
+
+[words.other_line]
+opacity = 0.55

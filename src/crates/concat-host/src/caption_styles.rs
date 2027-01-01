@@ -81,6 +81,90 @@ const BUILTIN_SOURCES: &[&str] = &[
     include_str!("../caption-styles/concat.lalezar/caption.toml"),
     include_str!("../caption-styles/concat.katibeh/caption.toml"),
     include_str!("../caption-styles/concat.rakkas/caption.toml"),
+    include_str!("../caption-styles/concat.vazir-classic/caption.toml"),
+    include_str!("../caption-styles/concat.vazir-highlight/caption.toml"),
+    include_str!("../caption-styles/concat.vazir-karaoke/caption.toml"),
+    include_str!("../caption-styles/concat.vazir-pop/caption.toml"),
+    include_str!("../caption-styles/concat.vazir-flash/caption.toml"),
+    include_str!("../caption-styles/concat.vazir-box/caption.toml"),
+    include_str!("../caption-styles/concat.vazir-subtle/caption.toml"),
+    include_str!("../caption-styles/concat.jomhuria-classic/caption.toml"),
+    include_str!("../caption-styles/concat.jomhuria-highlight/caption.toml"),
+    include_str!("../caption-styles/concat.jomhuria-karaoke/caption.toml"),
+    include_str!("../caption-styles/concat.jomhuria-pop/caption.toml"),
+    include_str!("../caption-styles/concat.jomhuria-flash/caption.toml"),
+    include_str!("../caption-styles/concat.jomhuria-box/caption.toml"),
+    include_str!("../caption-styles/concat.jomhuria-subtle/caption.toml"),
+    include_str!("../caption-styles/concat.amiri-classic/caption.toml"),
+    include_str!("../caption-styles/concat.amiri-highlight/caption.toml"),
+    include_str!("../caption-styles/concat.amiri-karaoke/caption.toml"),
+    include_str!("../caption-styles/concat.amiri-pop/caption.toml"),
+    include_str!("../caption-styles/concat.amiri-flash/caption.toml"),
+    include_str!("../caption-styles/concat.amiri-box/caption.toml"),
+    include_str!("../caption-styles/concat.amiri-subtle/caption.toml"),
+    include_str!("../caption-styles/concat.nastaliq-classic/caption.toml"),
+    include_str!("../caption-styles/concat.nastaliq-highlight/caption.toml"),
+    include_str!("../caption-styles/concat.nastaliq-karaoke/caption.toml"),
+    include_str!("../caption-styles/concat.nastaliq-pop/caption.toml"),
+    include_str!("../caption-styles/concat.nastaliq-flash/caption.toml"),
+    include_str!("../caption-styles/concat.nastaliq-box/caption.toml"),
+    include_str!("../caption-styles/concat.nastaliq-subtle/caption.toml"),
+    include_str!("../caption-styles/concat.lalezar-classic/caption.toml"),
+    include_str!("../caption-styles/concat.lalezar-highlight/caption.toml"),
+    include_str!("../caption-styles/concat.lalezar-karaoke/caption.toml"),
+    include_str!("../caption-styles/concat.lalezar-pop/caption.toml"),
+    include_str!("../caption-styles/concat.lalezar-flash/caption.toml"),
+    include_str!("../caption-styles/concat.lalezar-box/caption.toml"),
+    include_str!("../caption-styles/concat.lalezar-subtle/caption.toml"),
+    include_str!("../caption-styles/concat.katibeh-classic/caption.toml"),
+    include_str!("../caption-styles/concat.katibeh-highlight/caption.toml"),
+    include_str!("../caption-styles/concat.katibeh-karaoke/caption.toml"),
+    include_str!("../caption-styles/concat.katibeh-pop/caption.toml"),
+    include_str!("../caption-styles/concat.katibeh-flash/caption.toml"),
+    include_str!("../caption-styles/concat.katibeh-box/caption.toml"),
+    include_str!("../caption-styles/concat.katibeh-subtle/caption.toml"),
+    include_str!("../caption-styles/concat.rakkas-classic/caption.toml"),
+    include_str!("../caption-styles/concat.rakkas-highlight/caption.toml"),
+    include_str!("../caption-styles/concat.rakkas-karaoke/caption.toml"),
+    include_str!("../caption-styles/concat.rakkas-pop/caption.toml"),
+    include_str!("../caption-styles/concat.rakkas-flash/caption.toml"),
+    include_str!("../caption-styles/concat.rakkas-box/caption.toml"),
+    include_str!("../caption-styles/concat.rakkas-subtle/caption.toml"),
+    include_str!("../caption-styles/concat.mikhak-classic/caption.toml"),
+    include_str!("../caption-styles/concat.mikhak-highlight/caption.toml"),
+    include_str!("../caption-styles/concat.mikhak-karaoke/caption.toml"),
+    include_str!("../caption-styles/concat.mikhak-pop/caption.toml"),
+    include_str!("../caption-styles/concat.mikhak-flash/caption.toml"),
+    include_str!("../caption-styles/concat.mikhak-box/caption.toml"),
+    include_str!("../caption-styles/concat.mikhak-subtle/caption.toml"),
+    include_str!("../caption-styles/concat.mirza-classic/caption.toml"),
+    include_str!("../caption-styles/concat.mirza-highlight/caption.toml"),
+    include_str!("../caption-styles/concat.mirza-karaoke/caption.toml"),
+    include_str!("../caption-styles/concat.mirza-pop/caption.toml"),
+    include_str!("../caption-styles/concat.mirza-flash/caption.toml"),
+    include_str!("../caption-styles/concat.mirza-box/caption.toml"),
+    include_str!("../caption-styles/concat.mirza-subtle/caption.toml"),
+    include_str!("../caption-styles/concat.dastkhat-classic/caption.toml"),
+    include_str!("../caption-styles/concat.dastkhat-highlight/caption.toml"),
+    include_str!("../caption-styles/concat.dastkhat-karaoke/caption.toml"),
+    include_str!("../caption-styles/concat.dastkhat-pop/caption.toml"),
+    include_str!("../caption-styles/concat.dastkhat-flash/caption.toml"),
+    include_str!("../caption-styles/concat.dastkhat-box/caption.toml"),
+    include_str!("../caption-styles/concat.dastkhat-subtle/caption.toml"),
+    include_str!("../caption-styles/concat.behdad-classic/caption.toml"),
+    include_str!("../caption-styles/concat.behdad-highlight/caption.toml"),
+    include_str!("../caption-styles/concat.behdad-karaoke/caption.toml"),
+    include_str!("../caption-styles/concat.behdad-pop/caption.toml"),
+    include_str!("../caption-styles/concat.behdad-flash/caption.toml"),
+    include_str!("../caption-styles/concat.behdad-box/caption.toml"),
+    include_str!("../caption-styles/concat.behdad-subtle/caption.toml"),
+    include_str!("../caption-styles/concat.traffic-classic/caption.toml"),
+    include_str!("../caption-styles/concat.traffic-highlight/caption.toml"),
+    include_str!("../caption-styles/concat.traffic-karaoke/caption.toml"),
+    include_str!("../caption-styles/concat.traffic-pop/caption.toml"),
+    include_str!("../caption-styles/concat.traffic-flash/caption.toml"),
+    include_str!("../caption-styles/concat.traffic-box/caption.toml"),
+    include_str!("../caption-styles/concat.traffic-subtle/caption.toml"),
 ];
 
 /// One caption style, ready to place captions in.
@@ -92,6 +176,10 @@ pub struct CaptionPackage {
     pub name_key: Option<String>,
     /// Its name by language code; English is always there.
     pub names: BTreeMap<String, String>,
+    /// The language its card is always shown in — its sample line and its
+    /// name — whatever language the rest of the app is in; for a style
+    /// whose script is part of what it is, as the Persian-font ones are.
+    pub sample_language: Option<String>,
     /// The line its card shows, saying what the style does, by language
     /// code; none for a style that wrote none.
     pub samples: BTreeMap<String, String>,
@@ -241,6 +329,7 @@ impl CaptionPackage {
             id: id.clone(),
             name_key: file.caption.name_key,
             names: file.caption.names,
+            sample_language: file.caption.sample_language,
             samples: file.caption.samples,
             layout,
             size,
@@ -400,6 +489,8 @@ struct Meta {
     id: String,
     #[serde(default)]
     name_key: Option<String>,
+    #[serde(default)]
+    sample_language: Option<String>,
     #[serde(default)]
     names: BTreeMap<String, String>,
     #[serde(default)]
@@ -641,13 +732,20 @@ mod tests {
     #[test]
     fn every_built_in_loads_and_classic_is_first_and_plain() {
         let builtins = builtins();
-        assert_eq!(builtins.len(), 14);
+        assert_eq!(builtins.len(), 98);
         assert_eq!(builtins[0].id, CLASSIC);
         assert!(builtins[0].look.word_looks.is_none(), "classic is plain");
         for package in builtins {
             assert!(package.builtin);
-            let key = package.name_key.as_deref().unwrap_or_default();
-            assert!(key.starts_with("captionStyle."), "{}", package.id);
+            if package.sample_language.is_none() {
+                let key = package.name_key.as_deref().unwrap_or_default();
+                assert!(key.starts_with("captionStyle."), "{}", package.id);
+            } else {
+                // A style whose script is its own always names itself in it.
+                assert_eq!(package.sample_language.as_deref(), Some("fa"));
+                assert!(!package.name("fa").is_empty(), "{}", package.id);
+                assert!(package.sample("fa").is_some(), "{}", package.id);
+            }
             assert!(!package.name("en").is_empty());
             assert_eq!(package.name("xx"), package.name("en"));
         }

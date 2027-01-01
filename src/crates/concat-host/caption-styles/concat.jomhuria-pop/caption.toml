@@ -1,0 +1,43 @@
+# Pop style with جمهوریه: Jomhuria, tuned to fit its letters.
+format = 1
+
+[caption]
+id = "concat.jomhuria-pop"
+sample_language = "fa"
+[caption.names]
+en = "Jomhuria · Pop"
+fa = "جمهوریه · پاپ"
+
+[caption.samples]
+fa = "هر کلمه\nمی‌پرد"
+
+[layout]
+chars_per_line = 24
+lines = 1
+words_per_line = 3
+max_seconds = 2.5
+
+[look]
+font_family = "Jomhuria"
+font_weight = 400
+size = 1.55
+case = "upper"
+color = "#ffffff"
+outline = "#000000"
+outline_width = 0.007
+shadow = true
+line_height = 1.15
+
+[words.spoken]
+color = "#36e26b"
+
+[words.keyword]
+color = "#ffd60a"
+
+[motion]
+kind = "pop"
+seconds = 0.18
+
+[variety]
+spoken_colors = ["#36e26b", "#ffd60a", "#5ee0ff", "#ff5ca8"]
+order = "shuffle"

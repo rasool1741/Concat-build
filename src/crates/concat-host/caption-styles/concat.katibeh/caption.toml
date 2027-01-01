@@ -5,6 +5,7 @@ format = 1
 [caption]
 id = "concat.katibeh"
 name_key = "captionStyle.katibeh"
+sample_language = "fa"
 [caption.names]
 en = "Katibeh"
 fa = "کتیبه"

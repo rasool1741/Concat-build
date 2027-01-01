@@ -172,6 +172,11 @@ file's licence is beside it in `src/crates/concat-text/fonts/`, as
 - **Lalezar**: Copyright 2015 The Lalezar Project Authors (https://github.com/BornaIz/Lalezar). OFL. See `fonts/LICENSE-Lalezar.txt`.
 - **Katibeh**: Copyright 2015, 2016 KB-Studio, Lasse Fister and Eduardo Tunni. OFL. See `fonts/LICENSE-Katibeh.txt`.
 - **Rakkas**: Copyright 2016 Zeynep Akay. OFL. See `fonts/LICENSE-Rakkas.txt`.
+- **Mikhak**: Copyright 2022 The Mikhak Project Authors (https://github.com/aminabedi68/Mikhak). OFL. The Regular and Bold static instances are embedded. See `fonts/LICENSE-Mikhak.txt`.
+- **Mirza**: Copyright 2015, 2016 KB-Studio, Lasse Fister and Eduardo Tunni (https://github.com/Tarobish/Mirza). OFL. The Regular and Bold static instances are embedded. See `fonts/LICENSE-Mirza.txt`.
+- **Dastkhat**: Copyright 2015 The Vazirmatn Project Authors, Copyright 2026 The Dastkhat Project Authors (https://github.com/dastyar-io/dastkhat-font). OFL. The Regular and Bold static instances are embedded; Latin glyphs derive from Roboto under Apache 2.0. See `fonts/LICENSE-Dastkhat.txt`.
+- **Behdad**: Copyright 2016 Mohammad Saleh Souzanchi (https://github.com/font-store/BehdadFont). OFL. The Regular instance is embedded. See `fonts/LICENSE-Behdad.txt`.
+- **IR Terafik**: Copyright 2022 Information Technology Organization of Iran (ito.gov.ir), Reserved Font Name IRTerafik; published by Harfchin (https://github.com/harfchin-fonts/terafik). OFL. The Regular and Bold static instances are embedded. See `fonts/LICENSE-IRTerafik.txt`.
 
 The Noto faces in `src/crates/concat-text/fonts/` are the fallback for the
 scripts the other faces do not draw, in the interface and in titles and

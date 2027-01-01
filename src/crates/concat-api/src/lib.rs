@@ -2375,8 +2375,11 @@ impl Api {
         concat_host::caption_styles::all(&self.dirs)
             .iter()
             .map(|style| {
+                // A style whose script is part of what it is shows its
+                // card in that script, whatever language the app is in.
+                let card_language = style.sample_language.as_deref().unwrap_or(language);
                 let sample = style
-                    .sample(language)
+                    .sample(card_language)
                     .unwrap_or(concat_host::titles::CARD_LINE);
                 // A card that cannot be painted is left out; the style
                 // is still there to place.
@@ -2388,7 +2391,7 @@ impl Api {
                     .and_then(|looks| looks.motion.as_ref());
                 CaptionStyleInfo {
                     id: style.id.clone(),
-                    name: style.name(language).to_owned(),
+                    name: style.name(card_language).to_owned(),
                     name_key: style.name_key.clone(),
                     layout: message::CaptionLayoutInfo {
                         chars_per_line: style.layout.chars_per_line,
@@ -3540,7 +3543,91 @@ mod tests {
                 "concat.nastaliq",
                 "concat.lalezar",
                 "concat.katibeh",
-                "concat.rakkas"
+                "concat.rakkas",
+                "concat.vazir-classic",
+                "concat.vazir-highlight",
+                "concat.vazir-karaoke",
+                "concat.vazir-pop",
+                "concat.vazir-flash",
+                "concat.vazir-box",
+                "concat.vazir-subtle",
+                "concat.jomhuria-classic",
+                "concat.jomhuria-highlight",
+                "concat.jomhuria-karaoke",
+                "concat.jomhuria-pop",
+                "concat.jomhuria-flash",
+                "concat.jomhuria-box",
+                "concat.jomhuria-subtle",
+                "concat.amiri-classic",
+                "concat.amiri-highlight",
+                "concat.amiri-karaoke",
+                "concat.amiri-pop",
+                "concat.amiri-flash",
+                "concat.amiri-box",
+                "concat.amiri-subtle",
+                "concat.nastaliq-classic",
+                "concat.nastaliq-highlight",
+                "concat.nastaliq-karaoke",
+                "concat.nastaliq-pop",
+                "concat.nastaliq-flash",
+                "concat.nastaliq-box",
+                "concat.nastaliq-subtle",
+                "concat.lalezar-classic",
+                "concat.lalezar-highlight",
+                "concat.lalezar-karaoke",
+                "concat.lalezar-pop",
+                "concat.lalezar-flash",
+                "concat.lalezar-box",
+                "concat.lalezar-subtle",
+                "concat.katibeh-classic",
+                "concat.katibeh-highlight",
+                "concat.katibeh-karaoke",
+                "concat.katibeh-pop",
+                "concat.katibeh-flash",
+                "concat.katibeh-box",
+                "concat.katibeh-subtle",
+                "concat.rakkas-classic",
+                "concat.rakkas-highlight",
+                "concat.rakkas-karaoke",
+                "concat.rakkas-pop",
+                "concat.rakkas-flash",
+                "concat.rakkas-box",
+                "concat.rakkas-subtle",
+                "concat.mikhak-classic",
+                "concat.mikhak-highlight",
+                "concat.mikhak-karaoke",
+                "concat.mikhak-pop",
+                "concat.mikhak-flash",
+                "concat.mikhak-box",
+                "concat.mikhak-subtle",
+                "concat.mirza-classic",
+                "concat.mirza-highlight",
+                "concat.mirza-karaoke",
+                "concat.mirza-pop",
+                "concat.mirza-flash",
+                "concat.mirza-box",
+                "concat.mirza-subtle",
+                "concat.dastkhat-classic",
+                "concat.dastkhat-highlight",
+                "concat.dastkhat-karaoke",
+                "concat.dastkhat-pop",
+                "concat.dastkhat-flash",
+                "concat.dastkhat-box",
+                "concat.dastkhat-subtle",
+                "concat.behdad-classic",
+                "concat.behdad-highlight",
+                "concat.behdad-karaoke",
+                "concat.behdad-pop",
+                "concat.behdad-flash",
+                "concat.behdad-box",
+                "concat.behdad-subtle",
+                "concat.traffic-classic",
+                "concat.traffic-highlight",
+                "concat.traffic-karaoke",
+                "concat.traffic-pop",
+                "concat.traffic-flash",
+                "concat.traffic-box",
+                "concat.traffic-subtle",
             ]
         );
         assert_eq!(styles[7]["nameKey"], "captionStyle.vazir");
@@ -3552,6 +3639,34 @@ mod tests {
         assert_eq!(styles[11]["look"]["fontFamily"], "Lalezar");
         assert_eq!(styles[12]["look"]["fontFamily"], "Katibeh");
         assert_eq!(styles[13]["look"]["fontFamily"], "Rakkas");
+        // The combinations, each core look in a Persian face: its card
+        // still shows Persian and names itself in Persian in English.
+        assert_eq!(styles.len(), 98);
+        let combo = |id: &str| {
+            styles
+                .iter()
+                .find(|style| style["id"] == id)
+                .unwrap_or_else(|| panic!("{id} is listed"))
+        };
+        let vazir_pop = combo("concat.vazir-pop");
+        assert_eq!(vazir_pop["name"], "وزیر · پاپ");
+        assert_eq!(vazir_pop["sample"], "هر کلمه\nمی‌پرد");
+        assert_eq!(vazir_pop["look"]["fontFamily"], "Vazirmatn");
+        assert_eq!(vazir_pop["look"]["wordLooks"]["motion"]["kind"], "pop");
+        assert!(vazir_pop.get("nameKey").is_none());
+        let jomhuria_flash = combo("concat.jomhuria-flash");
+        assert_eq!(jomhuria_flash["look"]["fontFamily"], "Jomhuria");
+        assert_eq!(jomhuria_flash["sample"], "هر بار\nیک کلمه");
+        let nastaliq_subtle = combo("concat.nastaliq-subtle");
+        assert_eq!(nastaliq_subtle["look"]["fontFamily"], "Noto Nastaliq Urdu");
+        assert_eq!(nastaliq_subtle["layout"]["linesPerScreen"], 2);
+        for id in ["concat.vazir", "concat.lalezar", "concat.katibeh", "concat.rakkas"] {
+            let style = combo(id);
+            assert!(style["nameKey"].as_str().is_some(), "{id}");
+            assert!(!style["sample"].as_str().unwrap().is_empty(), "{id}");
+        }
+        assert_eq!(combo("concat.vazir")["name"], "وزیر");
+        assert_eq!(combo("concat.vazir")["sample"], "تمیز و امروزی،\nدو خطی");
         assert_eq!(styles[1]["name"], "Highlight");
         assert_eq!(styles[1]["nameKey"], "captionStyle.highlight");
         assert_eq!(styles[1]["look"]["wordLooks"]["spoken"]["color"], "#ffd60a");
@@ -3580,6 +3695,14 @@ mod tests {
                 .expect("parses");
         let french = serde_json::to_value(ok(api.dispatch(request))).expect("serialises");
         assert_eq!(french[3]["sample"], "Chaque mot\njaillit");
+        let french_vazir_pop = french
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|style| style["id"] == "concat.vazir-pop")
+            .unwrap();
+        assert_eq!(french_vazir_pop["sample"], "هر کلمه\nمی‌پرد");
+        assert_eq!(french_vazir_pop["name"], "وزیر · پاپ");
         let request: Request = serde_json::from_value(
             json!({ "method": "captions.styles", "language": "zh-Hant-TW" }),
         )

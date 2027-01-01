@@ -1,0 +1,30 @@
+# Karaoke style with امیری: Amiri, tuned to fit its letters.
+format = 1
+
+[caption]
+id = "concat.amiri-karaoke"
+sample_language = "fa"
+[caption.names]
+en = "Amiri · Karaoke"
+fa = "امیری · کارائوکه"
+
+[caption.samples]
+fa = "کلمه‌ها با آواز\nپر می‌شوند"
+
+[layout]
+chars_per_line = 32
+lines = 1
+max_seconds = 4.0
+
+[look]
+size = 1.00
+font_family = "Amiri"
+font_weight = 700
+color = "#ffffff"
+outline = "#000000"
+outline_width = 0.004
+shadow = true
+line_height = 1.35
+
+[words.upcoming]
+opacity = 0.45

@@ -1,0 +1,33 @@
+# Highlight style with ترافیک: IRTerafik, tuned to fit its letters.
+format = 1
+
+[caption]
+id = "concat.traffic-highlight"
+sample_language = "fa"
+[caption.names]
+en = "Traffic · Highlight"
+fa = "ترافیک · برجسته"
+
+[caption.samples]
+fa = "کلمهٔ گفته‌شده\nروشن می‌شود"
+
+[layout]
+chars_per_line = 28
+lines = 1
+max_seconds = 3.0
+
+[look]
+size = 1.00
+font_family = "IRTerafik"
+font_weight = 700
+color = "#ffffff"
+outline = "#000000"
+outline_width = 0.005
+shadow = true
+line_height = 1.3
+
+[words.spoken]
+color = "#ffd60a"
+
+[words.keyword]
+color = "#ffd60a"

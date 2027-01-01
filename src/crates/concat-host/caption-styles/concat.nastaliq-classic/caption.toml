@@ -1,0 +1,27 @@
+# Classic style with نستعلیق: Noto Nastaliq Urdu, tuned to fit its letters.
+format = 1
+
+[caption]
+id = "concat.nastaliq-classic"
+sample_language = "fa"
+[caption.names]
+en = "Nastaliq · Classic"
+fa = "نستعلیق · کلاسیک"
+
+[caption.samples]
+fa = "واضح و پررنگ،\nسطر به سطر"
+
+[layout]
+chars_per_line = 32
+lines = 1
+max_seconds = 3.0
+
+[look]
+size = 0.90
+font_family = "Noto Nastaliq Urdu"
+font_weight = 400
+color = "#ffffff"
+outline = "#000000"
+outline_width = 0.005
+shadow = true
+line_height = 1.8

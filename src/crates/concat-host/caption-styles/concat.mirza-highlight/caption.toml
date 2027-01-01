@@ -1,0 +1,33 @@
+# Highlight style with میرزا: Mirza, tuned to fit its letters.
+format = 1
+
+[caption]
+id = "concat.mirza-highlight"
+sample_language = "fa"
+[caption.names]
+en = "Mirza · Highlight"
+fa = "میرزا · برجسته"
+
+[caption.samples]
+fa = "کلمهٔ گفته‌شده\nروشن می‌شود"
+
+[layout]
+chars_per_line = 28
+lines = 1
+max_seconds = 3.0
+
+[look]
+size = 1.00
+font_family = "Mirza"
+font_weight = 700
+color = "#ffffff"
+outline = "#000000"
+outline_width = 0.005
+shadow = true
+line_height = 1.35
+
+[words.spoken]
+color = "#ffd60a"
+
+[words.keyword]
+color = "#ffd60a"

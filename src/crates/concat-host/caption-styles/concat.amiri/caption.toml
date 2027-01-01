@@ -5,6 +5,7 @@ format = 1
 [caption]
 id = "concat.amiri"
 name_key = "captionStyle.amiri"
+sample_language = "fa"
 [caption.names]
 en = "Amiri"
 fa = "امیری"

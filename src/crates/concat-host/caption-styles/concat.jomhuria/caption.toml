@@ -5,6 +5,7 @@ format = 1
 [caption]
 id = "concat.jomhuria"
 name_key = "captionStyle.jomhuria"
+sample_language = "fa"
 [caption.names]
 en = "Jomhuria"
 fa = "جمهوریه"

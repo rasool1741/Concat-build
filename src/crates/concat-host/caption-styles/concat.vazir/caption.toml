@@ -4,6 +4,7 @@ format = 1
 [caption]
 id = "concat.vazir"
 name_key = "captionStyle.vazir"
+sample_language = "fa"
 [caption.names]
 en = "Vazir"
 fa = "وزیر"

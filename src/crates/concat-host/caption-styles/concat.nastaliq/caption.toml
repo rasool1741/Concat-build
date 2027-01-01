@@ -5,6 +5,7 @@ format = 1
 [caption]
 id = "concat.nastaliq"
 name_key = "captionStyle.nastaliq"
+sample_language = "fa"
 [caption.names]
 en = "Nastaliq"
 fa = "نستعلیق"

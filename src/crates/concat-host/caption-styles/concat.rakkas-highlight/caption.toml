@@ -1,0 +1,33 @@
+# Highlight style with رکاس: Rakkas, tuned to fit its letters.
+format = 1
+
+[caption]
+id = "concat.rakkas-highlight"
+sample_language = "fa"
+[caption.names]
+en = "Rakkas · Highlight"
+fa = "رکاس · برجسته"
+
+[caption.samples]
+fa = "کلمهٔ گفته‌شده\nروشن می‌شود"
+
+[layout]
+chars_per_line = 28
+lines = 1
+max_seconds = 3.0
+
+[look]
+size = 1.30
+font_family = "Rakkas"
+font_weight = 400
+color = "#ffffff"
+outline = "#000000"
+outline_width = 0.005
+shadow = true
+line_height = 1.2
+
+[words.spoken]
+color = "#ffd60a"
+
+[words.keyword]
+color = "#ffd60a"

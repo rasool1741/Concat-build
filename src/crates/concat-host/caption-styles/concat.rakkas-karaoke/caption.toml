@@ -1,0 +1,30 @@
+# Karaoke style with رکاس: Rakkas, tuned to fit its letters.
+format = 1
+
+[caption]
+id = "concat.rakkas-karaoke"
+sample_language = "fa"
+[caption.names]
+en = "Rakkas · Karaoke"
+fa = "رکاس · کارائوکه"
+
+[caption.samples]
+fa = "کلمه‌ها با آواز\nپر می‌شوند"
+
+[layout]
+chars_per_line = 32
+lines = 1
+max_seconds = 4.0
+
+[look]
+size = 1.30
+font_family = "Rakkas"
+font_weight = 400
+color = "#ffffff"
+outline = "#000000"
+outline_width = 0.004
+shadow = true
+line_height = 1.2
+
+[words.upcoming]
+opacity = 0.45

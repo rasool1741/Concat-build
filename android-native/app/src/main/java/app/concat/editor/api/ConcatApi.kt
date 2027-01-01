@@ -246,6 +246,7 @@ class ConcatApi(val engine: EngineBridge) {
                 } ?: emptyList(),
                 motion = it.optString("motion").ifBlank { null },
                 motionSeconds = it.optDouble("motionSeconds", 0.0),
+                fontFamily = it.optJSONObject("look")?.optString("fontFamily")?.ifBlank { null },
             )
         } ?: emptyList()
 

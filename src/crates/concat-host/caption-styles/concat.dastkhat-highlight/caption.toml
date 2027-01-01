@@ -1,0 +1,33 @@
+# Highlight style with دست‌خط: Dastkhat, tuned to fit its letters.
+format = 1
+
+[caption]
+id = "concat.dastkhat-highlight"
+sample_language = "fa"
+[caption.names]
+en = "Dastkhat · Highlight"
+fa = "دست‌خط · برجسته"
+
+[caption.samples]
+fa = "کلمهٔ گفته‌شده\nروشن می‌شود"
+
+[layout]
+chars_per_line = 28
+lines = 1
+max_seconds = 3.0
+
+[look]
+size = 1.00
+font_family = "Dastkhat"
+font_weight = 700
+color = "#ffffff"
+outline = "#000000"
+outline_width = 0.005
+shadow = true
+line_height = 1.25
+
+[words.spoken]
+color = "#ffd60a"
+
+[words.keyword]
+color = "#ffd60a"

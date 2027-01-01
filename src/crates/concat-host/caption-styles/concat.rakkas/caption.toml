@@ -5,6 +5,7 @@ format = 1
 [caption]
 id = "concat.rakkas"
 name_key = "captionStyle.rakkas"
+sample_language = "fa"
 [caption.names]
 en = "Rakkas"
 fa = "رکاس"

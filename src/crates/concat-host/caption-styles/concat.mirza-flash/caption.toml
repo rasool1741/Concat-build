@@ -1,0 +1,33 @@
+# Flash style with میرزا: Mirza, tuned to fit its letters.
+format = 1
+
+[caption]
+id = "concat.mirza-flash"
+sample_language = "fa"
+[caption.names]
+en = "Mirza · Flash"
+fa = "میرزا · فلش"
+
+[caption.samples]
+fa = "هر بار\nیک کلمه"
+
+[layout]
+chars_per_line = 16
+lines = 1
+words_per_line = 1
+max_seconds = 1.0
+
+[look]
+font_family = "Mirza"
+font_weight = 700
+size = 1.40
+case = "upper"
+color = "#ffffff"
+outline = "#000000"
+outline_width = 0.008
+shadow = true
+line_height = 1.35
+
+[motion]
+kind = "pop"
+seconds = 0.12

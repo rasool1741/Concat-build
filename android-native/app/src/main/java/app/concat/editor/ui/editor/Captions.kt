@@ -60,6 +60,7 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.AndroidViewModel
@@ -113,18 +114,27 @@ private val CAPTION_STYLE_NAMES: Map<String, Int> = mapOf(
 )
 
 /**
- * The Persian-font styles' own faces, so each card writes its name in the
- * very font it previews instead of the plain UI face.
+ * The Persian faces the engine sets its Persian styles in, by the family
+ * name it gives them, so each card writes its label in the very font the
+ * card previews instead of the plain UI face — for every look built on it.
  */
-private val PERSIAN_STYLE_FACES: Map<String, FontFamily> = mapOf(
-    "concat.vazir" to FontFamily(Font(R.font.vazir_regular), Font(R.font.vazir_bold, FontWeight.Bold)),
-    "concat.jomhuria" to FontFamily(Font(R.font.jomhuria)),
-    "concat.amiri" to FontFamily(Font(R.font.amiri_regular), Font(R.font.amiri_bold, FontWeight.Bold)),
-    "concat.nastaliq" to FontFamily(Font(R.font.noto_nastaliq)),
-    "concat.lalezar" to FontFamily(Font(R.font.lalezar)),
-    "concat.katibeh" to FontFamily(Font(R.font.katibeh)),
-    "concat.rakkas" to FontFamily(Font(R.font.rakkas)),
+private val PERSIAN_CARD_FACES: Map<String, FontFamily> = mapOf(
+    "Vazirmatn" to FontFamily(Font(R.font.vazir_regular), Font(R.font.vazir_bold, FontWeight.Bold)),
+    "Jomhuria" to FontFamily(Font(R.font.jomhuria)),
+    "Amiri" to FontFamily(Font(R.font.amiri_regular), Font(R.font.amiri_bold, FontWeight.Bold)),
+    "Noto Nastaliq Urdu" to FontFamily(Font(R.font.noto_nastaliq)),
+    "Lalezar" to FontFamily(Font(R.font.lalezar)),
+    "Katibeh" to FontFamily(Font(R.font.katibeh)),
+    "Rakkas" to FontFamily(Font(R.font.rakkas)),
+    "Mikhak" to FontFamily(Font(R.font.mikhak_regular), Font(R.font.mikhak_bold, FontWeight.Bold)),
+    "Mirza" to FontFamily(Font(R.font.mirza_regular), Font(R.font.mirza_bold, FontWeight.Bold)),
+    "Dastkhat" to FontFamily(Font(R.font.dastkhat_regular), Font(R.font.dastkhat_bold, FontWeight.Bold)),
+    "Behdad" to FontFamily(Font(R.font.behdad_regular)),
+    "IRTerafik" to FontFamily(Font(R.font.ir_terafik_regular), Font(R.font.ir_terafik_bold, FontWeight.Bold)),
 )
+
+/** Display and calligraphic Persian faces need a larger label than the text faces. */
+private val DISPLAY_CARD_FACES = setOf("Jomhuria", "Lalezar", "Katibeh", "Rakkas")
 
 /** Words on screen: the style's own layout, or one of three laid over it, as `captions.place`'s `layout`. */
 val CAPTION_LAYOUTS: List<Pair<String, Int>> = listOf(
@@ -412,10 +422,13 @@ private fun CaptionStyleCards(styles: List<CaptionStyleCard>, picked: String, on
                 val frame = Modifier.width(128.dp).aspectRatio(16f / 9f).clip(RoundedCornerShape(10.dp))
                     .border(if (chosen) 2.dp else 1.dp, if (chosen) ConcatColors.accent else ConcatColors.line, RoundedCornerShape(10.dp))
                 CaptionCardPicture(style, playing = chosen, modifier = frame)
-                val label = style.nameKey?.let(CAPTION_STYLE_NAMES::get)?.let { stringResource(it) } ?: style.name
-                val face = PERSIAN_STYLE_FACES[style.id]
-                val display = style.id == "concat.lalezar" || style.id == "concat.katibeh" || style.id == "concat.rakkas"
-                val tall = style.id == "concat.nastaliq"
+                // A Persian face's card is named in Persian, in that face, whatever
+                // the app's language; the engine sends the Persian name for it.
+                val face = style.fontFamily?.let(PERSIAN_CARD_FACES::get)
+                val label = if (face != null) style.name
+                    else style.nameKey?.let(CAPTION_STYLE_NAMES::get)?.let { stringResource(it) } ?: style.name
+                val display = style.fontFamily in DISPLAY_CARD_FACES
+                val tall = style.fontFamily == "Noto Nastaliq Urdu"
                 Text(
                     label,
                     color = if (chosen) ConcatColors.fg else ConcatColors.fgMuted,
@@ -431,7 +444,8 @@ private fun CaptionStyleCards(styles: List<CaptionStyleCard>, picked: String, on
                         face != null -> 19.sp
                         else -> 16.sp
                     },
-                    maxLines = 1,
+                    textAlign = TextAlign.Center,
+                    maxLines = 2,
                     modifier = Modifier.padding(top = if (tall) 0.dp else 2.dp),
                 )
             }

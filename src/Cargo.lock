@@ -1465,11 +1465,13 @@ dependencies = [
  "concat-media",
  "concat-vision",
  "concat-worker",
+ "flate2",
  "log",
  "ort",
  "realfft",
  "serde",
  "serde_json",
+ "tinyasr",
  "tokenizers",
  "ureq 2.12.1",
  "whisper-rs",
@@ -6504,6 +6506,10 @@ dependencies = [
  "pkg-config",
  "tracing",
 ]
+
+[[package]]
+name = "tinyasr"
+version = "0.1.0"
 
 [[package]]
 name = "tinystr"

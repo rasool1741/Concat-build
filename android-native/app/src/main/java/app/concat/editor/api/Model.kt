@@ -417,6 +417,8 @@ data class CaptionStyleCard(
     /** "pop", "bounce", "rise", "fade", or null for words that do not move. */
     val motion: String? = null,
     val motionSeconds: Double = 0.0,
+    /** The face its words are set in, as the engine names it ("Vazirmatn", "Jomhuria", ...). */
+    val fontFamily: String? = null,
 )
 
 /** One word said on a caption style's card: the caption, and for a style whose words move, the word alone with its box as fractions of the card. */

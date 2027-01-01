@@ -1,0 +1,27 @@
+# Classic style with بهداد: Behdad, tuned to fit its letters.
+format = 1
+
+[caption]
+id = "concat.behdad-classic"
+sample_language = "fa"
+[caption.names]
+en = "Behdad · Classic"
+fa = "بهداد · کلاسیک"
+
+[caption.samples]
+fa = "واضح و پررنگ،\nسطر به سطر"
+
+[layout]
+chars_per_line = 32
+lines = 1
+max_seconds = 3.0
+
+[look]
+size = 1.00
+font_family = "Behdad"
+font_weight = 700
+color = "#ffffff"
+outline = "#000000"
+outline_width = 0.005
+shadow = true
+line_height = 1.25
