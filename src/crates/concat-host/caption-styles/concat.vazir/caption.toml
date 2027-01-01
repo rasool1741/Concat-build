@@ -1,0 +1,58 @@
+# Clean and modern: Vazirmatn bold, white on a dark rounded plate, two lines.
+format = 1
+
+[caption]
+id = "concat.vazir"
+name_key = "captionStyle.vazir"
+[caption.names]
+en = "Vazir"
+fa = "وزیر"
+
+# The line its card shows, saying what the style does, by language.
+[caption.samples]
+ar = "أنيق وعصري،\nسطران في المرة"
+az = "Təmiz və müasir,\niki sətir bir yerdə"
+bn = "পরিচ্ছন্ন ও আধুনিক,\nএকবারে দুই লাইন"
+de = "Klar und modern,\nzwei Zeilen auf einmal"
+en = "Clean and modern,\ntwo lines at a time"
+es = "Limpio y moderno,\ndos líneas a la vez"
+fa = "تمیز و امروزی،\nدو خطی"
+fr = "Net et moderne,\ndeux lignes à la fois"
+he = "נקי ומודרני,\nשתי שורות בכל פעם"
+hi = "साफ़ और आधुनिक,\nएक बार में दो पंक्तियाँ"
+hr = "Čisto i moderno,\ndva retka odjednom"
+hu = "Tiszta és modern,\negyszerre két sor"
+id = "Bersih dan modern,\ndua baris sekaligus"
+it = "Pulito e moderno,\ndue righe alla volta"
+ja = "すっきりモダンに\n二行ずつ"
+ko = "깔끔하고 현대적인\n두 줄씩"
+nl = "Strak en modern,\ntwee regels tegelijk"
+pl = "Czysto i nowocześnie,\ndwie linijki naraz"
+"pt-BR" = "Limpo e moderno,\nduas linhas por vez"
+ru = "Чисто и современно,\nпо две строки"
+th = "สะอาดและทันสมัย\nสองบรรทัดต่อครั้ง"
+tr = "Sade ve modern,\niki satır birden"
+uk = "Чисто й сучасно,\nпо два рядки"
+ur = "صاف ستھرا اور جدید،\nایک وقت میں دو سطریں"
+vi = "Gọn và hiện đại,\nhai dòng một lúc"
+"zh-Hans" = "干净现代，\n每次两行"
+"zh-TW" = "乾淨現代，\n每次兩行"
+
+[layout]
+chars_per_line = 32
+lines = 2
+max_seconds = 6.0
+
+[look]
+font_family = "Vazirmatn"
+font_weight = 700
+size = 1.0
+color = "#ffffff"
+plate = "#0b1220cc"
+plate_radius = 0.2
+
+[words.spoken]
+color = "#7dd3fc"
+
+[words.other_line]
+opacity = 0.6

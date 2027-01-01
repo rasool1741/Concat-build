@@ -165,6 +165,10 @@ file's licence is beside it in `src/crates/concat-text/fonts/`, as
 - **Emilys Candy**: The Emilys Candy Project Authors. OFL. See `fonts/LICENSE-EmilysCandy.txt`.
 - **Mystery Quest**: The Mystery Quest Project Authors. OFL. See `fonts/LICENSE-MysteryQuest.txt`.
 - **Zen Tokyo Zoo**: The Zen Tokyo Zoo Project Authors. OFL. See `fonts/LICENSE-ZenTokyoZoo.txt`.
+- **Vazirmatn**: Copyright 2015 The Vazirmatn Project Authors (https://github.com/rastikerdar/vazirmatn). OFL. The Regular and Bold static instances are embedded. See `fonts/LICENSE-Vazirmatn.txt`.
+- **Jomhuria**: Copyright 2015 KB-Studio, Lasse Fister, Sorkin Type Co and Khaled Hosny. OFL. See `fonts/LICENSE-Jomhuria.txt`.
+- **Amiri**: Copyright 2010-2022 The Amiri Project Authors (https://github.com/aliftype/amiri). OFL. The Regular and Bold static instances are embedded. See `fonts/LICENSE-Amiri.txt`.
+- **Noto Nastaliq Urdu**: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/nastaliq). OFL. The variable font is embedded and drawn at its default Regular weight. See `fonts/LICENSE-NotoNastaliqUrdu.txt`.
 
 The Noto faces in `src/crates/concat-text/fonts/` are the fallback for the
 scripts the other faces do not draw, in the interface and in titles and

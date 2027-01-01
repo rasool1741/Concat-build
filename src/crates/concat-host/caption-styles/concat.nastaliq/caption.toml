@@ -1,0 +1,58 @@
+# Poetic and flowing: Noto Nastaliq Urdu at a generous line height, warm
+# ivory letters with a dark outline and shadow, the spoken word in gold.
+format = 1
+
+[caption]
+id = "concat.nastaliq"
+name_key = "captionStyle.nastaliq"
+[caption.names]
+en = "Nastaliq"
+fa = "نستعلیق"
+
+# The line its card shows, saying what the style does, by language.
+[caption.samples]
+ar = "شعري وسلس،\nبيتاً ببيت"
+az = "Şairanə və axıcı,\nbeyt-beyt"
+bn = "কাব্যিক ও ঝরঝরে,\nপঙ্‌ক্তি ধরে"
+de = "Poetisch und fließend,\nVers für Vers"
+en = "Poetic and flowing,\nverse by verse"
+es = "Poético y fluido,\nverso a verso"
+fa = "شاعرانه و روان،\nبیت به بیت"
+fr = "Poétique et fluide,\nvers par vers"
+he = "פיוטי וזורם,\nבית אחר בית"
+hi = "काव्यमय और प्रवाहमय,\nपंक्ति दर पंक्ति"
+hr = "Pjesnički i tečno,\nstih po stih"
+hu = "Költői és folyékony,\nversről versre"
+id = "Puitis dan mengalir,\nbait demi bait"
+it = "Poetico e fluido,\nverso per verso"
+ja = "詩的で流れるように\n一節ずつ"
+ko = "시적이고 흐르는\n한 구절씩"
+nl = "Poëtisch en vloeiend,\nvers voor vers"
+pl = "Poetycko i płynnie,\nwers po wersie"
+"pt-BR" = "Poético e fluido,\nverso por verso"
+ru = "Поэтично и плавно,\nстих за стихом"
+th = "ไพเราะลื่นไหล\nทีละบท"
+tr = "Şiirsel ve akıcı,\ndize dize"
+uk = "Поетично й плавно,\nвірш за віршем"
+ur = "شاعرانہ اور رواں،\nبیت بہ بیت"
+vi = "Thơ mộng và mượt mà,\ntừng câu thơ"
+"zh-Hans" = "诗意流畅，\n逐句吟诵"
+"zh-TW" = "詩意流暢，\n逐句吟誦"
+
+[layout]
+chars_per_line = 28
+lines = 1
+max_seconds = 3.8
+
+[look]
+font_family = "Noto Nastaliq Urdu"
+font_weight = 400
+size = 0.95
+color = "#fffaf0"
+outline = "#140f0a"
+outline_width = 0.004
+shadow = true
+line_height = 1.9
+
+[words.spoken]
+color = "#f5c26b"

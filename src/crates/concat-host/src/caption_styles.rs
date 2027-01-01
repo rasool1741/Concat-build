@@ -74,6 +74,10 @@ const BUILTIN_SOURCES: &[&str] = &[
     include_str!("../caption-styles/concat.flash/caption.toml"),
     include_str!("../caption-styles/concat.box/caption.toml"),
     include_str!("../caption-styles/concat.subtle/caption.toml"),
+    include_str!("../caption-styles/concat.vazir/caption.toml"),
+    include_str!("../caption-styles/concat.jomhuria/caption.toml"),
+    include_str!("../caption-styles/concat.amiri/caption.toml"),
+    include_str!("../caption-styles/concat.nastaliq/caption.toml"),
 ];
 
 /// One caption style, ready to place captions in.
@@ -634,7 +638,7 @@ mod tests {
     #[test]
     fn every_built_in_loads_and_classic_is_first_and_plain() {
         let builtins = builtins();
-        assert_eq!(builtins.len(), 7);
+        assert_eq!(builtins.len(), 11);
         assert_eq!(builtins[0].id, CLASSIC);
         assert!(builtins[0].look.word_looks.is_none(), "classic is plain");
         for package in builtins {
@@ -666,6 +670,12 @@ mod tests {
                 .as_ref()
                 .is_some_and(|l| l.variety.is_some())
         }));
+        // The Persian faces: each of the four newer styles names its own.
+        let font = |id: &str| find(id).look.font_family.as_str();
+        assert_eq!(font("concat.vazir"), "Vazirmatn");
+        assert_eq!(font("concat.jomhuria"), "Jomhuria");
+        assert_eq!(font("concat.amiri"), "Amiri");
+        assert_eq!(font("concat.nastaliq"), "Noto Nastaliq Urdu");
     }
 
     const OWN: &str = r##"

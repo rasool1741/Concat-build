@@ -1,0 +1,61 @@
+# Warm and classic: Amiri bold, cream letters with a dark outline and warm
+# shadow, the spoken word in amber.
+format = 1
+
+[caption]
+id = "concat.amiri"
+name_key = "captionStyle.amiri"
+[caption.names]
+en = "Amiri"
+fa = "امیری"
+
+# The line its card shows, saying what the style does, by language.
+[caption.samples]
+ar = "دافئ وكلاسيكي،\nحكاية بحكاية"
+az = "İsti və klassik,\nhekayə-hekayə"
+bn = "উষ্ণ ও ক্লাসিক,\nগল্পে গল্পে"
+de = "Warm und klassisch,\nGeschichte für Geschichte"
+en = "Warm and classic,\nstory by story"
+es = "Cálido y clásico,\nhistoria a historia"
+fa = "گرم و کلاسیک،\nقصه به قصه"
+fr = "Chaleureux et classique,\nhistoire par histoire"
+he = "חם וקלאסי,\nסיפור אחר סיפור"
+hi = "गर्मजोशी और क्लासिक,\nकहानी दर कहानी"
+hr = "Toplo i klasično,\npriča po priča"
+hu = "Meleg és klasszikus,\ntörténetről történetre"
+id = "Hangat dan klasik,\ncerita demi cerita"
+it = "Caldo e classico,\nstoria per storia"
+ja = "あたたかく古典的に\n一話ずつ"
+ko = "따뜻하고 고전적인\n이야기씩"
+nl = "Warm en klassiek,\nverhaal voor verhaal"
+pl = "Ciepło i klasycznie,\nhistoria po historii"
+"pt-BR" = "Quente e clássico,\nhistória por história"
+ru = "Тепло и классически,\nистория за историей"
+th = "อบอุ่นและคลาสสิก\nทีละเรื่อง"
+tr = "Sıcak ve klasik,\nhikâye hikâye"
+uk = "Тепло й класично,\nісторія за історією"
+ur = "گرم اور کلاسیکی،\nکہانی بہ کہانی"
+vi = "Ấm áp và cổ điển,\ntừng câu chuyện"
+"zh-Hans" = "温暖经典，\n逐段故事"
+"zh-TW" = "溫暖經典，\n逐段故事"
+
+[layout]
+chars_per_line = 34
+lines = 2
+max_seconds = 6.5
+
+[look]
+font_family = "Amiri"
+font_weight = 700
+size = 1.0
+color = "#fff4d6"
+outline = "#1a1208"
+outline_width = 0.003
+shadow = true
+line_height = 1.35
+
+[words.spoken]
+color = "#ffb86b"
+
+[words.other_line]
+opacity = 0.65
