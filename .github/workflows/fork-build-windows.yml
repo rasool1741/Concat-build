@@ -51,6 +51,10 @@ name: Fork build (Windows 0.2.15)
 # artifacts of the run; nothing is published.
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/fork-build-windows.yml"
     inputs:
       ref:
         description: The ref to build (main when empty)
