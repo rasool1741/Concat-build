@@ -36,6 +36,12 @@ export struct CaptionStyleCard {
     /// or "" for one that does not move.
     motion: string,
     motion-seconds: float,
+    /// The face the label under the card is set in; "" for the interface's.
+    font-family: string,
+    /// A display face's label, set a little larger.
+    label-display: bool,
+    /// A Nastaliq label, whose tall letters need a taller line.
+    label-tall: bool,
 }
 
 /// The captions' look: a caption style, picked from its card. A global, so
@@ -57,7 +63,9 @@ component CaptionStyleTile inherits Rectangle {
     callback clicked();
 
     property <length> frame-h: self.width * 9 / 16;
-    height: self.frame-h + 24px;
+    // Room for a two-line or tall Nastaliq label under every card, so the
+    // grid's rows stay even.
+    height: self.frame-h + 36px;
 
     // Pointed at, the card says its line: a word each beat, each word
     // coming in as the style brings it, from the first word again after
@@ -138,12 +146,15 @@ component CaptionStyleTile inherits Rectangle {
     }
 
     Text {
-        y: root.frame-h + 6px;
+        y: root.frame-h + (root.card.label-tall ? 4px : 9px);
         width: parent.width;
+        height: root.card.label-tall ? 30px : 18px;
         text: root.card.name;
         color: root.picked ? Theme.fg : Theme.fg-muted;
-        font-size: Theme.fs-sm;
+        font-family: root.card.font-family != "" ? root.card.font-family : Theme.font;
+        font-size: root.card.label-tall || root.card.label-display ? Theme.fs-input : root.card.font-family != "" ? Theme.fs-lg : Theme.fs-sm;
         font-weight: root.picked ? 600 : 400;
+        vertical-alignment: center;
         overflow: elide;
     }
 
@@ -159,7 +170,7 @@ export component CaptionStyleGrid inherits Rectangle {
     property <length> gap: 10px;
     property <int> columns: Math.max(2, Math.floor((self.width + self.gap) / (104px + self.gap)));
     property <length> tile-w: (self.width - (self.columns - 1) * self.gap) / self.columns;
-    property <length> tile-h: self.tile-w * 9 / 16 + 24px;
+    property <length> tile-h: self.tile-w * 9 / 16 + 36px;
     property <int> rows: Math.ceil(CaptionStyles.cards.length / self.columns);
 
     horizontal-stretch: 1;
@@ -222,6 +233,8 @@ export global CaptionList {
     callback nudge(seconds: float);
     /// The word at the caret marked as a keyword, or not.
     callback keyword(row: int, caret: int);
+    /// The selected caption's style given to every caption on its track.
+    callback style-all();
 }
 
 /// One row: where the caption starts, and its words to edit.

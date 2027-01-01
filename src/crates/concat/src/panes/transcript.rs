@@ -372,7 +372,12 @@ impl TranscriptPane {
                 self.follow(studio);
             }
             TranscriptMsg::LanguageChanged(index) => {
-                let language = crate::panes::captions::language_at(index);
+                let language =
+                    if model(studio).as_deref() == Some(concat_speech::tinyasr_engine::ID) {
+                        crate::panes::captions::tiny_language_at(index)
+                    } else {
+                        crate::panes::captions::language_at(index)
+                    };
                 studio.prefs.caption_language = language.clone();
                 studio.captions.language = language;
                 studio.prefs.save(&studio.host.dirs);
@@ -713,11 +718,13 @@ impl TranscriptPane {
             doc.lanes
                 .get(lane)
                 .is_some_and(|lane| lane.captions.is_some())
-                && !doc
+                && doc
                     .items
                     .index()
                     .overlapping(lane, short.from, short.to)
-                    .is_empty()
+                    .into_iter()
+                    .filter_map(|(id, _, _)| doc.items.get(id))
+                    .any(|item| doc.is_caption(item))
         });
         if captioned {
             return None;
@@ -1380,13 +1387,20 @@ fn model(studio: &Studio) -> Option<String> {
         .map(|model| model.id.clone())
 }
 
-/// The language the person said is spoken; `None` to tell by ear.
+/// The language the person said is spoken; `None` to tell by ear. TinyASR
+/// hears only Persian and English, so anything else is left to tell by ear
+/// between the two, as on the captions sheet.
 fn language(studio: &Studio) -> Option<String> {
-    studio
+    let code = studio
         .prefs
         .caption_language
         .clone()
-        .filter(|code| !code.is_empty())
+        .filter(|code| !code.is_empty());
+    if model(studio).as_deref() == Some(concat_speech::tinyasr_engine::ID) {
+        code.filter(|code| matches!(code.as_str(), "fa" | "en"))
+    } else {
+        code
+    }
 }
 
 /// What to fetch for somebody with nothing installed: what times words

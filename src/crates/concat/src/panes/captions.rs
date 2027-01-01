@@ -314,9 +314,23 @@ impl CaptionsPane {
                 self.message.clear();
             }
             CaptionsMsg::TextEdited(text) => self.text = text,
-            CaptionsMsg::ModelChanged(index) => self.model = index.max(0) as usize,
+            CaptionsMsg::ModelChanged(index) => {
+                self.model = index.max(0) as usize;
+                // TinyASR hears only Persian and English: a language it does
+                // not know falls back to "find it by ear", which picks
+                // between the two, as the phone does.
+                if self.tinyasr_chosen(studio) && self.language_is_not_tiny() {
+                    self.language = None;
+                    studio.prefs.caption_language = None;
+                    studio.prefs.save(&studio.host.dirs);
+                }
+            }
             CaptionsMsg::LanguageChanged(index) => {
-                self.language = language_at(index);
+                self.language = if self.tinyasr_chosen(studio) {
+                    tiny_language_at(index)
+                } else {
+                    language_at(index)
+                };
                 studio.prefs.caption_language = self.language.clone();
                 studio.prefs.save(&studio.host.dirs);
             }
@@ -753,6 +767,9 @@ impl CaptionsPane {
                 .then(|| sources.first().map(|source| source.id.clone()))
                 .flatten()
         });
+        let tiny = installed
+            .get(model)
+            .is_some_and(|model| model.id == concat_speech::tinyasr_engine::ID);
         *self = CaptionsPane {
             open: true,
             from_voice,
@@ -760,12 +777,15 @@ impl CaptionsPane {
             every,
             chosen_with: studio.sole_selection(),
             model,
-            // A code the list no longer has is heard instead.
-            language: studio
-                .prefs
-                .caption_language
-                .clone()
-                .filter(|code| language_row(Some(code)) > 0),
+            // A code the list no longer has is heard instead; TinyASR hears
+            // only the Persian and English its own list offers.
+            language: studio.prefs.caption_language.clone().filter(|code| {
+                if tiny {
+                    tiny_language_row(Some(code)) > 0
+                } else {
+                    language_row(Some(code)) > 0
+                }
+            }),
             timings: std::mem::take(&mut self.timings),
             shown: self.shown,
             ..CaptionsPane::default()
@@ -958,15 +978,24 @@ impl CaptionsPane {
         else {
             return Err(t("captions.downloadTranscriberModelFirst"));
         };
+        // TinyASR hears only Persian and English: anything else is left for
+        // it to pick between them by ear, never sent as a language it lacks.
+        let language = if model == concat_speech::tinyasr_engine::ID {
+            self.language
+                .clone()
+                .filter(|code| matches!(code.as_str(), "fa" | "en"))
+        } else if concat_speech::transcribe::english_only(&model) {
+            None
+        } else {
+            self.language.clone()
+        };
         let request = concat_speech::transcribe::TranscribeRequest {
             path: media.path.clone(),
             audio_stream: stream,
             source_start: doc_view::in_point_s(&clip),
             window,
             model_id: model.clone(),
-            language: (!concat_speech::transcribe::english_only(&model))
-                .then(|| self.language.clone())
-                .flatten(),
+            language,
             speech: None,
         };
         let dirs = studio.host.dirs.clone();
@@ -1039,16 +1068,38 @@ impl CaptionsPane {
             .is_some_and(|model| concat_speech::transcribe::english_only(&model.id))
     }
 
+    /// Whether the model the sheet has chosen is the built-in TinyASR
+    /// recognizer, which hears Persian and English alone.
+    fn tinyasr_chosen(&self, studio: &Studio) -> bool {
+        installed(&studio.settings.transcribers)
+            .get(self.model)
+            .is_some_and(|model| model.id == concat_speech::tinyasr_engine::ID)
+    }
+
+    /// Whether the chosen language is one TinyASR does not hear.
+    fn language_is_not_tiny(&self) -> bool {
+        !matches!(self.language.as_deref(), Some("fa" | "en"))
+    }
+
     /// The sheet's language list: "Auto-detect", then every language
     /// whisper knows by its own name. An English-only model hears English
     /// and nothing else, so its list is English alone, and is not a choice.
-    /// Empty while the sheet is closed, which is most of the time.
+    /// TinyASR offers only the two languages it hears, Auto, Persian and
+    /// English, as the phone's sheet does. Empty while the sheet is closed,
+    /// which is most of the time.
     pub fn language_rows(&self, studio: &Studio) -> Vec<slint::SharedString> {
         if !self.open && !self.shown && !studio.transcript.shown {
             return Vec::new();
         }
         if self.english_only(studio) {
             return vec![ENGLISH.into()];
+        }
+        if self.tinyasr_chosen(studio) {
+            return vec![
+                t("captions.autoDetect").into(),
+                t("phoneCaptions.persian").into(),
+                t("phoneCaptions.english").into(),
+            ];
         }
         std::iter::once(t("captions.autoDetect").into())
             .chain(
@@ -1093,6 +1144,7 @@ impl CaptionsPane {
             None => -1.0,
         };
         let english_only = self.english_only(studio);
+        let tinyasr = self.tinyasr_chosen(studio);
         CaptionsSheetData {
             open: self.open,
             from_voice: self.from_voice,
@@ -1102,6 +1154,8 @@ impl CaptionsPane {
             model: self.model as i32,
             language: if english_only {
                 0
+            } else if tinyasr {
+                tiny_language_row(self.language.as_deref()) as i32
             } else {
                 language_row(self.language.as_deref()) as i32
             },
@@ -1130,6 +1184,27 @@ impl CaptionsPane {
 
 /// English, as the language list names it.
 const ENGLISH: &str = "English";
+
+/// TinyASR's language list, the same three choices as the phone's sheet:
+/// "Auto-detect" (pick by ear between Persian and English), Persian, then
+/// English.
+pub fn tiny_language_row(code: Option<&str>) -> usize {
+    match code {
+        Some("fa") => 1,
+        Some("en") => 2,
+        _ => 0,
+    }
+}
+
+/// The language at row `index` of TinyASR's list; `None` for Auto-detect
+/// and for a row past its end.
+pub fn tiny_language_at(index: i32) -> Option<String> {
+    match index {
+        1 => Some("fa".to_owned()),
+        2 => Some("en".to_owned()),
+        _ => None,
+    }
+}
 
 /// The language list's row for `code`: 0, "Auto-detect", for none and
 /// for a code the list does not have.
@@ -1724,6 +1799,19 @@ mod tests {
         let (first, share) = within(0.0, 2.0, 8.0);
         let (second, _) = within(2.0, 2.0, 8.0);
         assert!((first + share - second).abs() < 1e-6);
+    }
+
+    #[test]
+    fn tinyasr_language_rows_read_back_as_their_codes() {
+        assert_eq!(super::tiny_language_row(None), 0);
+        assert_eq!(super::tiny_language_row(Some("fa")), 1);
+        assert_eq!(super::tiny_language_row(Some("en")), 2);
+        assert_eq!(super::tiny_language_row(Some("de")), 0);
+        assert_eq!(super::tiny_language_at(0), None);
+        assert_eq!(super::tiny_language_at(1).as_deref(), Some("fa"));
+        assert_eq!(super::tiny_language_at(2).as_deref(), Some("en"));
+        assert_eq!(super::tiny_language_at(3), None);
+        assert_eq!(super::tiny_language_at(-1), None);
     }
 
     #[test]

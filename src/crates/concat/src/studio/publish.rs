@@ -162,9 +162,18 @@ impl Studio {
                 .map_or(0.0, |model| model.megabytes);
             page.set_download_size(format!("{size:.0}").into());
         }
-        page.set_language(crate::panes::captions::language_row(
-            self.prefs.caption_language.as_deref(),
-        ) as i32);
+        let tinyasr = self
+            .settings
+            .transcribers
+            .iter()
+            .find(|model| model.active)
+            .is_some_and(|model| model.id == concat_speech::tinyasr_engine::ID);
+        let language_row = if tinyasr {
+            crate::panes::captions::tiny_language_row(self.prefs.caption_language.as_deref())
+        } else {
+            crate::panes::captions::language_row(self.prefs.caption_language.as_deref())
+        };
+        page.set_language(language_row as i32);
         let (count, time) = pane.pauses();
         page.set_pauses(count as i32);
         page.set_to_hear(pane.to_hear(self));
@@ -544,6 +553,9 @@ impl Studio {
         self.publish_frame(app);
         sync(&models.stage, self.stage_items());
         sync(&models.guides, self.stage_guides.clone());
+        let (typing, spans) = self.typing_shown();
+        sync(&models.typing_spans, spans);
+        app.global::<StageTyping>().set_data(typing);
         let (path, width, erase) = self.stroke_overlay();
         editor.set_stroke_path(path.into());
         editor.set_stroke_width(width);

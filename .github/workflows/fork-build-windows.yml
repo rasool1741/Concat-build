@@ -1,4 +1,7 @@
-name: Fork build (Windows 0.2.15)
+name: Fork build (Windows)
+
+# Re-run on the 2027-01-02 sync with upstream main: the fork-built installer
+# now carries the desktop TinyASR engine and the Persian-style card changes.
 
 # Builds Concat - the Slint window, `src/crates/concat` - for every
 # platform and architecture it ships on, each on a runner of that

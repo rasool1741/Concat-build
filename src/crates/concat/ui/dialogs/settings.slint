@@ -44,6 +44,8 @@ export struct ModelData {
     /// the failure can be got round: the model is one file, which the
     /// browser can fetch and the row can take
     manual: bool,
+    /// carried in the app itself: nothing to download or delete
+    builtin: bool,
 }
 
 /// One line of the system report: what it is called, and what it says.
@@ -136,6 +138,8 @@ export struct SettingsData {
     /// what the Version page says under the version: looking, up to date,
     /// a newer release out, or why it could not look
     update-status: string,
+    /// a launch looks for a newer release
+    update-check: bool,
     checking: bool,
     /// which of the sheet's `versions` the dropdown shows
     version-choice: int,
@@ -191,7 +195,7 @@ component ModelMeta inherits HorizontalLayout {
     VerticalLayout {
         alignment: center;
         Text {
-            text: root.model.size;
+            text: root.model.builtin ? I18n.t("phoneModels.builtIn") : root.model.size;
             color: Theme.fg-dim;
             font-family: Theme.font-technical;
             font-size: Theme.fs-sm;
@@ -214,8 +218,9 @@ component ModelMeta inherits HorizontalLayout {
         }
 
         // The bin alone, as a file list's delete is: the row already
-        // says which model, and the word made the button the row's loudest.
-        if !root.model.downloading && root.model.installed: Button {
+        // says which model, and the word made the button the row's loudest. A
+        // model carried in the app has nothing on disk to delete.
+        if !root.model.downloading && root.model.installed && !root.model.builtin: Button {
             label: I18n.t("common.delete");
             glyph: Glyph.trash;
             square: true;
@@ -702,6 +707,7 @@ export component SettingsDialog inherits Sheet {
     /// `playhead-step`.
     callback playhead-step-changed(index: int);
     callback library-changed(on: bool);
+    callback update-check-changed(on: bool);
     callback remember-layout-changed(on: bool);
     callback gpu-changed(on: bool);
     callback magnetic-changed(on: bool);
@@ -1696,6 +1702,16 @@ export component SettingsDialog inherits Sheet {
                             }
                         }
                     }
+                }
+
+                DialogSection {
+                    ruled: false;
+                    title: I18n.t("settings.updateCheck");
+                    hint: I18n.t("settings.updateCheckHint");
+                    switchable: true;
+                    on: root.data.update-check;
+                    open: false;
+                    switched(on) => { root.update-check-changed(on); }
                 }
 
                 DialogSection {
