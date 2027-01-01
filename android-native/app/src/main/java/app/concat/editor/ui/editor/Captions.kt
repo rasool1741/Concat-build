@@ -105,7 +105,8 @@ private val CAPTION_STYLE_NAMES: Map<String, Int> = mapOf(
     "captionStyle.subtle" to R.string.captionStyle_subtle, "captionStyle.karaoke" to R.string.captionStyle_karaoke,
     "captionStyle.flash" to R.string.captionStyle_flash, "captionStyle.vazir" to R.string.captionStyle_vazir,
     "captionStyle.jomhuria" to R.string.captionStyle_jomhuria, "captionStyle.amiri" to R.string.captionStyle_amiri,
-    "captionStyle.nastaliq" to R.string.captionStyle_nastaliq,
+    "captionStyle.nastaliq" to R.string.captionStyle_nastaliq, "captionStyle.lalezar" to R.string.captionStyle_lalezar,
+    "captionStyle.katibeh" to R.string.captionStyle_katibeh, "captionStyle.rakkas" to R.string.captionStyle_rakkas,
 )
 
 /** Words on screen: the style's own layout, or one of three laid over it, as `captions.place`'s `layout`. */

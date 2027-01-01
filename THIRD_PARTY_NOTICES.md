@@ -169,6 +169,9 @@ file's licence is beside it in `src/crates/concat-text/fonts/`, as
 - **Jomhuria**: Copyright 2015 KB-Studio, Lasse Fister, Sorkin Type Co and Khaled Hosny. OFL. See `fonts/LICENSE-Jomhuria.txt`.
 - **Amiri**: Copyright 2010-2022 The Amiri Project Authors (https://github.com/aliftype/amiri). OFL. The Regular and Bold static instances are embedded. See `fonts/LICENSE-Amiri.txt`.
 - **Noto Nastaliq Urdu**: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/nastaliq). OFL. The variable font is embedded and drawn at its default Regular weight. See `fonts/LICENSE-NotoNastaliqUrdu.txt`.
+- **Lalezar**: Copyright 2015 The Lalezar Project Authors (https://github.com/BornaIz/Lalezar). OFL. See `fonts/LICENSE-Lalezar.txt`.
+- **Katibeh**: Copyright 2015, 2016 KB-Studio, Lasse Fister and Eduardo Tunni. OFL. See `fonts/LICENSE-Katibeh.txt`.
+- **Rakkas**: Copyright 2016 Zeynep Akay. OFL. See `fonts/LICENSE-Rakkas.txt`.
 
 The Noto faces in `src/crates/concat-text/fonts/` are the fallback for the
 scripts the other faces do not draw, in the interface and in titles and

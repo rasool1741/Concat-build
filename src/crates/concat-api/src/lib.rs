@@ -3537,7 +3537,10 @@ mod tests {
                 "concat.vazir",
                 "concat.jomhuria",
                 "concat.amiri",
-                "concat.nastaliq"
+                "concat.nastaliq",
+                "concat.lalezar",
+                "concat.katibeh",
+                "concat.rakkas"
             ]
         );
         assert_eq!(styles[7]["nameKey"], "captionStyle.vazir");
@@ -3545,6 +3548,10 @@ mod tests {
         assert_eq!(styles[8]["look"]["fontFamily"], "Jomhuria");
         assert_eq!(styles[9]["look"]["fontFamily"], "Amiri");
         assert_eq!(styles[10]["look"]["fontFamily"], "Noto Nastaliq Urdu");
+        assert_eq!(styles[11]["nameKey"], "captionStyle.lalezar");
+        assert_eq!(styles[11]["look"]["fontFamily"], "Lalezar");
+        assert_eq!(styles[12]["look"]["fontFamily"], "Katibeh");
+        assert_eq!(styles[13]["look"]["fontFamily"], "Rakkas");
         assert_eq!(styles[1]["name"], "Highlight");
         assert_eq!(styles[1]["nameKey"], "captionStyle.highlight");
         assert_eq!(styles[1]["look"]["wordLooks"]["spoken"]["color"], "#ffd60a");

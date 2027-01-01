@@ -1,0 +1,62 @@
+# Graceful and ornate: Katibeh's calligraphic letters in soft gold with a
+# dark outline and shadow, the spoken word fading in rose.
+format = 1
+
+[caption]
+id = "concat.katibeh"
+name_key = "captionStyle.katibeh"
+[caption.names]
+en = "Katibeh"
+fa = "کتیبه"
+
+# The line its card shows, saying what the style does, by language.
+[caption.samples]
+ar = "رشيق ومزخرف،\nسطراً بسطر"
+az = "Zərif və bəzəkli,\nsətir-sətir"
+bn = "মার্জিত ও অলংকৃত,\nলাইন ধরে লাইন"
+de = "Anmutig und verziert,\nZeile für Zeile"
+en = "Graceful and ornate,\nline by line"
+es = "Elegante y adornado,\nlínea por línea"
+fa = "خوش‌نویس و آراسته،\nخط به خط"
+fr = "Élégant et orné,\nligne par ligne"
+he = "מעודן ומעוטר,\nשורה אחר שורה"
+hi = "सुंदर और अलंकृत,\nपंक्ति दर पंक्ति"
+hr = "Grapciozno i ukrašeno,\nred po red"
+hu = "Kecses és díszes,\nsorról sorra"
+id = "Anggun dan berhias,\nbaris demi baris"
+it = "Elegante e ornato,\nriga per riga"
+ja = "優雅で華やかに\n一行ずつ"
+ko = "우아하고 화려하게\n한 줄씩"
+nl = "Sierlijk en versierd,\nregel voor regel"
+pl = "Wdzięcznie i ozdobnie,\nlinijka po linijce"
+"pt-BR" = "Elegante e ornamentado,\nlinha por linha"
+ru = "Изящно и узорно,\nстрочка за строчкой"
+th = "สง่างามและประณีต\nทีละบรรทัด"
+tr = "Zarif ve süslü,\nsatır satır"
+uk = "Витончено й оздоблено,\nрядок за рядком"
+ur = "خوب صورت اور آراستہ،\nسطر بہ سطر"
+vi = "Thanh lịch và hoa mỹ,\ntừng dòng một"
+"zh-Hans" = "优雅华丽，\n逐行呈现"
+"zh-TW" = "優雅華麗，\n逐行呈現"
+
+[layout]
+chars_per_line = 26
+lines = 1
+max_seconds = 3.5
+
+[look]
+font_family = "Katibeh"
+font_weight = 400
+size = 1.15
+color = "#fef3c7"
+outline = "#1c1917"
+outline_width = 0.004
+shadow = true
+line_height = 1.55
+
+[words.spoken]
+color = "#fda4af"
+
+[motion]
+kind = "fade"
+seconds = 0.2

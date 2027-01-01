@@ -1,0 +1,66 @@
+# Heavy and punchy: Rakkas's thick display letters in cool white with a heavy
+# dark outline, one word at a time, each popping in in a bright colour.
+format = 1
+
+[caption]
+id = "concat.rakkas"
+name_key = "captionStyle.rakkas"
+[caption.names]
+en = "Rakkas"
+fa = "رکاس"
+
+# The line its card shows, saying what the style does, by language.
+[caption.samples]
+ar = "ثقيل وقوي،\nكلمة تلو الأخرى"
+az = "Ağır və təsirli,\nbir-bir"
+bn = "ভারী ও জোরালো,\nএকটা একটা করে"
+de = "Wuchtig und knallig,\nWort für Wort"
+en = "Heavy and punchy,\none word at a time"
+es = "Contundente y directo,\npalabra a palabra"
+fa = "محکم و کوبنده،\nیکی یکی"
+fr = "Massif et percutant,\nun mot à la fois"
+he = "כבד וחד,\nמילה אחת בכל פעם"
+hi = "भारी और दमदार,\nएक-एक शब्द"
+hr = "Teško i udarno,\nriječ po riječ"
+hu = "Súlyos és ütős,\negyszerre egy szó"
+id = "Berat dan bertenaga,\nsatu kata demi satu"
+it = "Pesante e incisivo,\nuna parola alla volta"
+ja = "重く力強く\n一語ずつ"
+ko = "무겁고 강렬하게\n한 단어씩"
+nl = "Zwaar en pittig,\néén woord tegelijk"
+pl = "Ciężko i mocno,\njedno słowo naraz"
+"pt-BR" = "Pesado e impactante,\numa palavra por vez"
+ru = "Тяжело и мощно,\nпо одному слову"
+th = "หนักแน่นและทรงพลัง\nทีละคำ"
+tr = "Ağır ve vurucu,\ntek tek kelime"
+uk = "Важко й потужно,\nпо одному слову"
+ur = "بھاری اور دھماکے دار،\nایک ایک لفظ"
+vi = "Nặng và dứt khoát,\ntừng từ một"
+"zh-Hans" = "厚重有力，\n一字一顿"
+"zh-TW" = "厚重有力，\n一字一頓"
+
+[layout]
+chars_per_line = 18
+lines = 1
+words_per_line = 1
+max_seconds = 1.8
+
+[look]
+font_family = "Rakkas"
+font_weight = 400
+size = 1.5
+color = "#f8fafc"
+outline = "#0f172a"
+outline_width = 0.008
+shadow = true
+
+[words.spoken]
+color = "#38bdf8"
+
+[motion]
+kind = "pop"
+seconds = 0.14
+
+[variety]
+spoken_colors = ["#38bdf8", "#a78bfa", "#f472b6", "#34d399"]
+order = "shuffle"

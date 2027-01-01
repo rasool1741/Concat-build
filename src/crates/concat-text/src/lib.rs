@@ -391,9 +391,11 @@ const BUNDLED: [&[u8]; 5] = [
 /// (regular) weight: fontdb sets no variation axes. Kosugi Maru carries
 /// Japanese, Secular One and Rubik Scribble Hebrew. Vazirmatn, Jomhuria,
 /// Amiri and Noto Nastaliq Urdu carry Persian and Arabic: a modern sans, a
-/// heavy display face, a classic Naskh and a flowing Nastaliq. The window
-/// registers the same bytes for its preset cards (concat's fonts.rs).
-pub const BASE_FONTS: [&[u8]; 47] = [
+/// heavy display face, a classic Naskh and a flowing Nastaliq. Lalezar,
+/// Katibeh and Rakkas are display and calligraphic Persian faces for short,
+/// loud caption lines. The window registers the same bytes for its preset
+/// cards (concat's fonts.rs).
+pub const BASE_FONTS: [&[u8]; 50] = [
     include_bytes!("../fonts/Inter-Regular.ttf"),
     include_bytes!("../fonts/Inter-SemiBold.ttf"),
     include_bytes!("../fonts/Inter-Bold.ttf"),
@@ -441,6 +443,9 @@ pub const BASE_FONTS: [&[u8]; 47] = [
     include_bytes!("../fonts/Amiri-Regular.ttf"),
     include_bytes!("../fonts/Amiri-Bold.ttf"),
     include_bytes!("../fonts/NotoNastaliqUrdu-Variable.ttf"),
+    include_bytes!("../fonts/Lalezar-Regular.ttf"),
+    include_bytes!("../fonts/Katibeh-Regular.ttf"),
+    include_bytes!("../fonts/Rakkas-Regular.ttf"),
 ];
 
 /// Noto Sans CJK SC, cut to GB 2312, Big5 level 1, JIS X 0208, KS X 1001's
